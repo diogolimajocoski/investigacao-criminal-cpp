@@ -22,6 +22,4 @@ sistema_investigacao/
 │   ├── ordenacao.cpp               # Insertion Sort, Merge Sort e contagem de métricas
 │   ├── recursao.cpp                # Análise recursiva da rede de evidências e estatísticas
 │   └── simulacao.cpp               # Gerador de dados de teste e comparação de desempenho
-├── tests/
-│   └── testes_automatizados.cpp    # Testes automatizados (validação, busca, ordenação, recursão)
 └── build/                          # Executáveis gerados na compilação
