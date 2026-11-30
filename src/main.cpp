@@ -9,22 +9,27 @@
 
 using namespace std;
 
-static void exibirMenuPrincipal() {
+void exibirMenuPrincipal() {
     cout << "\n========================================" << endl;
     cout << "        SISTEMA DE INVESTIGACAO         " << endl;
     cout << "========================================" << endl;
     cout << "1  - Cadastrar pessoa" << endl;
     cout << "2  - Cadastrar ocorrencia" << endl;
     cout << "3  - Cadastrar evidencia" << endl;
+    cout << endl;
     cout << "4  - Buscar pessoa" << endl;
     cout << "5  - Buscar ocorrencia" << endl;
+    cout << endl;
     cout << "6  - Ordenar pessoas" << endl;
     cout << "7  - Ordenar ocorrencias" << endl;
+    cout << endl;
     cout << "8  - Listar evidencias de uma ocorrencia" << endl;
-    cout << "9  - Analisar ocorrencia (recursao)" << endl;
+    cout << "9  - Analisar ocorrencia" << endl;
+     cout << endl;
     cout << "10 - Relatorio de desempenho" << endl;
     cout << "11 - Gerar dados de simulacao" << endl;
     cout << "12 - Resumo da base de dados" << endl;
+    cout << endl;
     cout << "0  - Encerrar programa" << endl;
     cout << "========================================" << endl;
 }
@@ -52,7 +57,6 @@ int main() {
             case 11: menuGeradorSimulacao(base); break;
             case 12: exibirResumoBase(base); break;
             case 0:  cout << "Encerrando sistema..." << endl; break;
-            default: cout << "[ERRO] Opcao invalida." << endl; break;
         }
     } while (opcao != 0);
 
