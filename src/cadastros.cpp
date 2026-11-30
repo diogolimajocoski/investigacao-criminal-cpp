@@ -129,7 +129,7 @@ bool inserirPessoa(BaseDados& base, const Pessoa& novaPessoa, char erro[]) {
         return false;
     }
     if (novaPessoa.idade < IDADE_MIN || novaPessoa.idade > IDADE_MAX) {
-        definirErro(erro, "Idade fora da faixa valida (0 a 130).");
+        definirErro(erro, "Idade fora da faixa valida (18 a 130).");
         return false;
     }
 
@@ -251,7 +251,7 @@ void cadastrarPessoa(BaseDados& base) {
     }
 
     lerTextoObrigatorio("Nome (sem espacos): ", p.nome);
-    p.idade = lerInteiroNoIntervalo("Idade (0 a 130): ", IDADE_MIN, IDADE_MAX);
+    p.idade = lerInteiroNoIntervalo("Idade (18 a 130): ", IDADE_MIN, IDADE_MAX);
     lerTextoObrigatorio("Cidade (sem espacos): ", p.cidade);
 
     char erro[120];
