@@ -1,6 +1,6 @@
 # Sistema de Investigação Criminal
 
-Projeto em C++ desenvolvido para a disciplina de **Algoritmos e Programação de Computadores II** (Prof. Me. João Victor Duda do Amaral).
+Projeto em C++ desenvolvido para a disciplina de **Algoritmos e Programação de Computadores** (Prof. Me. João Victor Duda do Amaral).
 
 ## Estrutura do Projeto
 
