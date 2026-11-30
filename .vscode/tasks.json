@@ -4,27 +4,15 @@
         {
             "label": "Rodar Sistema",
             "type": "shell",
-            "command": "mkdir -p build && g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/main.cpp src/cadastros.cpp src/consultas.cpp src/ordenacao.cpp src/recursao.cpp src/simulacao.cpp -o build/sistema && ./build/sistema",
+            "command": "mkdir -p build && g++ -Wall -Wextra -Iinclude src/main.cpp src/cadastros.cpp src/consultas.cpp src/ordenacao.cpp src/recursao.cpp src/simulacao.cpp -o build/sistema && ./build/sistema",
             "windows": {
-                "command": "New-Item -ItemType Directory -Force -Path build | Out-Null; g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/main.cpp src/cadastros.cpp src/consultas.cpp src/ordenacao.cpp src/recursao.cpp src/simulacao.cpp -o build/sistema.exe; if ($?) { .\\build\\sistema.exe }"
+                "command": "New-Item -ItemType Directory -Force -Path build | Out-Null; g++ -Wall -Wextra -Iinclude src/main.cpp src/cadastros.cpp src/consultas.cpp src/ordenacao.cpp src/recursao.cpp src/simulacao.cpp -o build/sistema.exe; if ($?) { .\\build\\sistema.exe }"
             },
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
             "problemMatcher": ["$gcc"]
-        },
-        {
-            "label": "Rodar Testes",
-            "type": "shell",
-            "command": "mkdir -p build && g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/testes_automatizados.cpp src/cadastros.cpp src/consultas.cpp src/ordenacao.cpp src/recursao.cpp src/simulacao.cpp -o build/testes && ./build/testes",
-            "windows": {
-                "command": "New-Item -ItemType Directory -Force -Path build | Out-Null; g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/testes_automatizados.cpp src/cadastros.cpp src/consultas.cpp src/ordenacao.cpp src/recursao.cpp src/simulacao.cpp -o build/testes.exe; if ($?) { .\\build\\testes.exe }"
-            },
-            "group": {
-                "kind": "test",
-                "isDefault": true
-            }
         }
     ]
 }
