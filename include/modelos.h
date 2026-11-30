@@ -1,20 +1,15 @@
 #ifndef MODELOS_H
 #define MODELOS_H
 
-// Limites maximos configuraveis em um unico ponto.
-// Os vetores sao alocados dinamicamente no heap (new[] / delete[]) para suportar
-// grandes volumes (ate 1.000.000 de registros) sem estourar a pilha (stack),
-// respeitando a restricao de nao utilizar std::vector.
 const int MAX_PESSOAS = 1000000;
 const int MAX_OCORRENCIAS = 1000000;
 const int MAX_EVIDENCIAS = 1000000;
 const int MAX_RELACIONADAS = 10;
 
-// Faixas de validacao
 const int IDADE_MIN = 0;
 const int IDADE_MAX = 130;
-const int GRAVIDADE_MIN = 1; // 1 = Muito baixa
-const int GRAVIDADE_MAX = 5; // 5 = Muito alta
+const int GRAVIDADE_MIN = 1;
+const int GRAVIDADE_MAX = 5;
 const int ANO_MIN = 1900;
 const int ANO_MAX = 2026;
 const int RELEVANCIA_MIN = 1;
@@ -40,8 +35,6 @@ struct Evidencia {
     int idOcorrencia;
     char descricao[100];
     int relevancia;
-    // Campos adicionais (justificados no relatorio):
-    // Permitem representar relacoes entre evidencias para a analise recursiva.
     int relacionadas[MAX_RELACIONADAS];
     int qtdRelacionadas;
 };
@@ -84,7 +77,6 @@ struct BaseDados {
     int qtdEvidencias;
 };
 
-// Inicializacao e liberacao da base de dados
 void inicializarBase(BaseDados& base);
 void liberarBase(BaseDados& base);
 void limparBase(BaseDados& base);
