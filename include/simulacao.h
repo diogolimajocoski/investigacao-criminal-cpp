@@ -3,13 +3,9 @@
 
 #include "modelos.h"
 
-// Gera registros sinteticos validos na base ativa (sobrescreve ou limpa antes)
-void gerarDadosSimulados(BaseDados& base, int qtdPessoas, int qtdOcorrencias, int qtdEvidencias, unsigned int semente = 42);
+void gerarDadosSimulados(BaseDados& base, int qtdPessoas, int qtdOcorrencias, int qtdEvidencias, int semente = 42);
+void gerarVetorOcorrenciasTeste(Ocorrencia* destino, int qtd, int semente);
 
-// Gera um vetor isolado de ocorrencias desordenadas para testes de desempenho
-void gerarVetorOcorrenciasTeste(Ocorrencia* destino, int qtd, unsigned int semente);
-
-// Fluxos interativos do menu
 void menuGeradorSimulacao(BaseDados& base);
 void executarRelatorioDesempenho();
 
