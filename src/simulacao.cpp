@@ -178,4 +178,6 @@ void executarRelatorioDesempenho() {
         delete[] copia;
         delete[] original;
     }
+
+    cout << "Conclusao: Insertion Sort cresce em O(n^2) e Merge Sort em O(n log n)." << endl;
 }
