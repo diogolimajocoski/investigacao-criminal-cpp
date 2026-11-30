@@ -6,26 +6,7 @@
 
 using namespace std;
 
-// ===========================================================================
-// FUNCAO RECURSIVA 1 (CENTRAL - SECAO 12):
-// Analise recursiva de rede de evidencias relacionadas (DFS em grafo de evidencias)
-//
-// 1. Caso base:
-//    indiceAtual < 0 || indiceAtual >= qtdEvidencias || visitados[indiceAtual] == true
-//    -> retorna 0 (evidencia inexistente ou ja contabilizada, impedindo ciclos infinitos).
-// 2. Caso recursivo:
-//    Marca visitados[indiceAtual] = true, inicia soma com evidencias[indiceAtual].relevancia
-//    e, para cada ID em evidencias[indiceAtual].relacionadas, localiza seu indice e
-//    acumula o retorno de calcularRelevanciaRedeRecursivo(...).
-// 3. Informacao passada para a proxima chamada:
-//    O indice da evidencia relacionada, alem do vetor de evidencias e do vetor visitados[].
-// 4. Quando termina:
-//    Quando todas as evidencias alcancaveis a partir da origem foram visitadas.
-// 5. Complexidade:
-//    Com busca sequencial do ID relacionado: O((V + E) * n), onde V sao os nos visitados,
-//    E as relacoes percorridas e n o total de evidencias cadastradas.
-//    Em termos de nos visitados, cada evidencia e processada no maximo uma vez.
-// ===========================================================================
+// 1. Recursao em rede: soma a relevancia da evidencia atual e das relacionadas
 int calcularRelevanciaRedeRecursivo(
     const Evidencia* evidencias,
     int qtdEvidencias,
@@ -33,7 +14,6 @@ int calcularRelevanciaRedeRecursivo(
     bool* visitados,
     int& totalNosVisitados
 ) {
-    // Caso base: indice invalido ou evidencia ja visitada (evita ciclos infinitos)
     if (indiceAtual < 0 || indiceAtual >= qtdEvidencias || visitados[indiceAtual]) {
         return 0;
     }
@@ -41,35 +21,22 @@ int calcularRelevanciaRedeRecursivo(
     visitados[indiceAtual] = true;
     totalNosVisitados++;
 
-    int somaRelevancia = evidencias[indiceAtual].relevancia;
+    int soma = evidencias[indiceAtual].relevancia;
 
-    // Caso recursivo: percorre cada evidencia relacionada a atual
     for (int i = 0; i < evidencias[indiceAtual].qtdRelacionadas; i++) {
-        int idRelacionada = evidencias[indiceAtual].relacionadas[i];
-        int idxRelacionada = buscarEvidenciaSequencial(evidencias, qtdEvidencias, idRelacionada);
-        if (idxRelacionada != -1 && !visitados[idxRelacionada]) {
-            somaRelevancia += calcularRelevanciaRedeRecursivo(
-                evidencias,
-                qtdEvidencias,
-                idxRelacionada,
-                visitados,
-                totalNosVisitados
-            );
+        int idRel = evidencias[indiceAtual].relacionadas[i];
+        int idxRel = buscarEvidenciaSequencial(evidencias, qtdEvidencias, idRel);
+        if (idxRel != -1 && !visitados[idxRel]) {
+            soma += calcularRelevanciaRedeRecursivo(evidencias, qtdEvidencias, idxRel, visitados, totalNosVisitados);
         }
     }
 
-    return somaRelevancia;
+    return soma;
 }
 
-int analisarRelevanciaTotalOcorrencia(
-    const BaseDados& base,
-    int idOcorrencia,
-    int& totalEvidenciasNaRede
-) {
+int analisarRelevanciaTotalOcorrencia(const BaseDados& base, int idOcorrencia, int& totalEvidenciasNaRede) {
     totalEvidenciasNaRede = 0;
-    if (base.qtdEvidencias == 0) {
-        return 0;
-    }
+    if (base.qtdEvidencias == 0) return 0;
 
     bool* visitados = new bool[base.qtdEvidencias];
     for (int i = 0; i < base.qtdEvidencias; i++) {
@@ -80,11 +47,7 @@ int analisarRelevanciaTotalOcorrencia(
     for (int i = 0; i < base.qtdEvidencias; i++) {
         if (base.evidencias[i].idOcorrencia == idOcorrencia && !visitados[i]) {
             relevanciaTotal += calcularRelevanciaRedeRecursivo(
-                base.evidencias,
-                base.qtdEvidencias,
-                i,
-                visitados,
-                totalEvidenciasNaRede
+                base.evidencias, base.qtdEvidencias, i, visitados, totalEvidenciasNaRede
             );
         }
     }
@@ -93,51 +56,20 @@ int analisarRelevanciaTotalOcorrencia(
     return relevanciaTotal;
 }
 
-// ===========================================================================
-// FUNCAO RECURSIVA 2A (SECAO 14):
-// Contar recursivamente quantas evidencias diretas pertencem a uma ocorrencia
-//
-// 1. Caso base: indiceAtual >= qtdEvidencias -> retorna 0.
-// 2. Caso recursivo: verifica se evidencias[indiceAtual].idOcorrencia == idOcorrencia
-//    (contribui com 1 ou 0) e soma com a chamada para indiceAtual + 1.
-// 3. Informacao passada: indiceAtual + 1 (avanca linearmente no vetor).
-// 4. Quando termina: quando indiceAtual alcanca qtdEvidencias.
-// 5. Complexidade: Tempo O(n), Espaco na pilha de chamadas O(n).
-// ===========================================================================
-int contarEvidenciasOcorrenciaRecursivo(
-    const Evidencia* evidencias,
-    int qtdEvidencias,
-    int idOcorrencia,
-    int indiceAtual
-) {
-    if (indiceAtual >= qtdEvidencias) {
-        return 0; // Caso base
-    }
+// 2. Conta recursivamente quantas evidencias diretas a ocorrencia possui
+int contarEvidenciasOcorrenciaRecursivo(const Evidencia* evidencias, int qtdEvidencias, int idOcorrencia, int indiceAtual) {
+    if (indiceAtual >= qtdEvidencias) return 0;
 
-    int atual = (evidencias[indiceAtual].idOcorrencia == idOcorrencia) ? 1 : 0;
-    return atual + contarEvidenciasOcorrenciaRecursivo(evidencias, qtdEvidencias, idOcorrencia, indiceAtual + 1);
+    int somaResto = contarEvidenciasOcorrenciaRecursivo(evidencias, qtdEvidencias, idOcorrencia, indiceAtual + 1);
+    if (evidencias[indiceAtual].idOcorrencia == idOcorrencia) {
+        return 1 + somaResto;
+    }
+    return somaResto;
 }
 
-// ===========================================================================
-// FUNCAO RECURSIVA 2B (SECAO 14):
-// Encontrar recursivamente o indice da evidencia de maior relevancia da ocorrencia
-//
-// 1. Caso base: indiceAtual >= qtdEvidencias -> retorna -1 (nenhuma encontrada).
-// 2. Caso recursivo: obtem o melhor indice no restante do vetor (indiceAtual + 1).
-//    Se o elemento atual pertence a ocorrencia, compara sua relevancia com o melhor do resto.
-// 3. Informacao passada: indiceAtual + 1.
-// 4. Quando termina: quando indiceAtual alcanca qtdEvidencias.
-// 5. Complexidade: Tempo O(n), Espaco na pilha de chamadas O(n).
-// ===========================================================================
-int encontrarMaiorRelevanciaRecursivo(
-    const Evidencia* evidencias,
-    int qtdEvidencias,
-    int idOcorrencia,
-    int indiceAtual
-) {
-    if (indiceAtual >= qtdEvidencias) {
-        return -1; // Caso base
-    }
+// 3. Encontra recursivamente o indice da evidencia de maior relevancia da ocorrencia
+int encontrarMaiorRelevanciaRecursivo(const Evidencia* evidencias, int qtdEvidencias, int idOcorrencia, int indiceAtual) {
+    if (indiceAtual >= qtdEvidencias) return -1;
 
     int melhorDoResto = encontrarMaiorRelevanciaRecursivo(evidencias, qtdEvidencias, idOcorrencia, indiceAtual + 1);
 
@@ -151,28 +83,18 @@ int encontrarMaiorRelevanciaRecursivo(
     return melhorDoResto;
 }
 
-// ===========================================================================
-// FUNCAO RECURSIVA AUXILIAR (2C):
-// Somar recursivamente a relevancia direta das evidencias de uma ocorrencia
-// Complexidade: Tempo O(n), Espaco O(n).
-// ===========================================================================
-int somarRelevanciaDiretaRecursivo(
-    const Evidencia* evidencias,
-    int qtdEvidencias,
-    int idOcorrencia,
-    int indiceAtual
-) {
-    if (indiceAtual >= qtdEvidencias) {
-        return 0; // Caso base
-    }
+// 4. Soma recursivamente a relevancia direta das evidencias da ocorrencia
+int somarRelevanciaDiretaRecursivo(const Evidencia* evidencias, int qtdEvidencias, int idOcorrencia, int indiceAtual) {
+    if (indiceAtual >= qtdEvidencias) return 0;
 
-    int valorAtual = (evidencias[indiceAtual].idOcorrencia == idOcorrencia) ? evidencias[indiceAtual].relevancia : 0;
-    return valorAtual + somarRelevanciaDiretaRecursivo(evidencias, qtdEvidencias, idOcorrencia, indiceAtual + 1);
+    int somaResto = somarRelevanciaDiretaRecursivo(evidencias, qtdEvidencias, idOcorrencia, indiceAtual + 1);
+    if (evidencias[indiceAtual].idOcorrencia == idOcorrencia) {
+        return evidencias[indiceAtual].relevancia + somaResto;
+    }
+    return somaResto;
 }
 
-// ===========================================================================
-// MENU INTERATIVO DE ANALISE RECURSIVA
-// ===========================================================================
+// Menu interativo de analise recursiva
 void analisarOcorrenciaMenu(const BaseDados& base) {
     cout << "\n--- ANALISAR OCORRENCIA (RECURSAO) ---" << endl;
     if (base.qtdOcorrencias == 0) {
@@ -190,12 +112,6 @@ void analisarOcorrenciaMenu(const BaseDados& base) {
     cout << "\nOcorrencia analisada:" << endl;
     exibirOcorrencia(base.ocorrencias[idxOc]);
 
-    // Aviso de seguranca para pilha de recursao linear em bases gigantes (ex.: > 100k evidencias)
-    if (base.qtdEvidencias > 100000) {
-        cout << "[AVISO] A base possui " << base.qtdEvidencias
-             << " evidencias. Funcoes recursivas lineares com profundidade muito alta podem exceder a pilha do sistema." << endl;
-    }
-
     int qtdDiretas = contarEvidenciasOcorrenciaRecursivo(base.evidencias, base.qtdEvidencias, idOc, 0);
     if (qtdDiretas == 0) {
         cout << "[AVISO] Esta ocorrencia nao possui evidencias para analisar." << endl;
@@ -209,13 +125,11 @@ void analisarOcorrenciaMenu(const BaseDados& base) {
     int relevanciaRede = analisarRelevanciaTotalOcorrencia(base, idOc, totalNaRede);
 
     cout << "\n=== RESULTADO DA ANALISE RECURSIVA ===" << endl;
-    cout << "Quantidade de evidencias diretas (recursivo):        " << qtdDiretas << endl;
-    cout << "Soma da relevancia direta (recursivo):               " << relevanciaDireta << endl;
-    cout << "Total de evidencias na rede relacionada (recursivo): " << totalNaRede << endl;
-    cout << "Relevancia total com rede de relacoes (recursivo):   " << relevanciaRede << endl;
+    cout << "Evidencias diretas da ocorrencia:      " << qtdDiretas << endl;
+    cout << "Soma da relevancia direta:             " << relevanciaDireta << endl;
+    cout << "Total de evidencias na rede vinculada: " << totalNaRede << endl;
+    cout << "Relevancia total (diretas + rede):     " << relevanciaRede << endl;
 
-    if (idxMaior != -1) {
-        cout << "\nEvidencia de maior relevancia encontrada recursivamente:" << endl;
-        exibirEvidencia(base.evidencias[idxMaior]);
-    }
+    cout << "\nEvidencia de maior relevancia:" << endl;
+    exibirEvidencia(base.evidencias[idxMaior]);
 }
