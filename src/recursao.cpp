@@ -6,7 +6,7 @@
 
 using namespace std;
 
-// 1. Recursao em rede: soma a relevancia da evidencia atual e das relacionadas
+// 1. Recursao em rede: soma a relevancia da evidencia atual e das relacionadas (com protecao de ciclo)
 int calcularRelevanciaRedeRecursivo(
     const Evidencia* evidencias,
     int qtdEvidencias,
