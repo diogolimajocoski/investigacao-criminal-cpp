@@ -3,22 +3,22 @@
 
 #include "modelos.h"
 
-// Busca sequencial: O(n), funciona em vetores ordenados ou desordenados
-int buscarPessoaSequencial(const Pessoa* pessoas, int qtd, int idAlvo, long long* comparacoes = nullptr);
-int buscarOcorrenciaSequencial(const Ocorrencia* ocorrencias, int qtd, int idAlvo, long long* comparacoes = nullptr);
-int buscarEvidenciaSequencial(const Evidencia* evidencias, int qtd, int idAlvo, long long* comparacoes = nullptr);
+int buscarPessoaSequencial(const Pessoa pessoas[], int qtd, int idAlvo);
+int buscarPessoaSequencial(const Pessoa pessoas[], int qtd, int idAlvo, int& comparacoes);
 
-// Busca binaria: O(log n), exige vetor previamente ordenado por ID
-int buscarPessoaBinaria(const Pessoa* pessoas, int qtd, int idAlvo, long long* comparacoes = nullptr);
-int buscarOcorrenciaBinaria(const Ocorrencia* ocorrencias, int qtd, int idAlvo, long long* comparacoes = nullptr);
+int buscarOcorrenciaSequencial(const Ocorrencia ocorrencias[], int qtd, int idAlvo);
+int buscarOcorrenciaSequencial(const Ocorrencia ocorrencias[], int qtd, int idAlvo, int& comparacoes);
 
-// Exibicao formatada de registros
+int buscarEvidenciaSequencial(const Evidencia evidencias[], int qtd, int idAlvo);
+
+int buscarPessoaBinaria(const Pessoa pessoas[], int qtd, int idAlvo, int& comparacoes);
+int buscarOcorrenciaBinaria(const Ocorrencia ocorrencias[], int qtd, int idAlvo, int& comparacoes);
+
 void exibirPessoa(const Pessoa& p);
 void exibirOcorrencia(const Ocorrencia& o);
 void exibirEvidencia(const Evidencia& e);
 const char* nomeGravidade(int gravidade);
 
-// Fluxos interativos de consulta no menu
 void consultarPessoaMenu(const BaseDados& base);
 void consultarOcorrenciaMenu(const BaseDados& base);
 void buscarOcorrenciasMultiCriterio(const BaseDados& base);
